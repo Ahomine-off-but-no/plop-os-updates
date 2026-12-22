@@ -1,0 +1,16 @@
+# ATTENTION : GitHub Pages IGNORE complètement ce fichier.
+# Il n'existe aucun moyen de définir des en-têtes HTTP personnalisés
+# sur GitHub Pages (ni Cache-Control, ni autre). Ce fichier est là
+# uniquement pour le jour où ce même dossier serait servi par
+# Netlify ou Cloudflare Pages, qui eux lisent _headers.
+# Sur GitHub Pages, le manifeste est servi avec le cache CDN par
+# défaut (~10 minutes) : voir README.md, section Limites.
+
+/manifest.txt
+  Cache-Control: no-cache
+/version.json
+  Cache-Control: no-cache
+/plop-kernel-*.bin
+  Cache-Control: public, max-age=31536000, immutable
+/releases/*
+  Cache-Control: public, max-age=31536000, immutable
