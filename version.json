@@ -1,0 +1,14 @@
+{
+ "published": true,
+ "version": "0.14.0",
+ "version-code": 1400,
+ "channel": "stable",
+ "package": "plop-kernel-0.14.0.bin",
+ "url": "plop-kernel-0.14.0.bin",
+ "size": 986813,
+ "sha256_package": "60a9dca85afb2d4aecbfae520c4bc6bc9235fd28e59bceeef58cb58fd91cddfc",
+ "sha256_manifest": "47ae329e705a8ed534784a2fd203439637a2a2388320a850dc552ba4ceaf3991",
+ "key-id": "c20c92cea685116f",
+ "notes": "TLS 1.3, correctifs boot BIOS/EFI VMware, cle production",
+ "published_utc": "2026-12-22 21:44 UTC"
+}
