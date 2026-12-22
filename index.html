@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plop OS — mises à jour signées</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0b0e14; color: #d6deeb;
+         font: 16px/1.55 system-ui, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: .02em; }
+  h1 .os { color: #7ee0a3; }
+  h2 { font-size: 1.15rem; margin: 2.2rem 0 .6rem; color: #fff; }
+  p, li { color: #aebbd2; }
+  a { color: #7ee0a3; }
+  code, pre { font-family: ui-monospace, Consolas, "Cascadia Mono", monospace;
+              font-size: .9em; }
+  pre { background: #11161f; border: 1px solid #232c3d; border-radius: 8px;
+        padding: .9rem 1rem; overflow-x: auto; color: #d6deeb; }
+  .card { background: #11161f; border: 1px solid #232c3d; border-radius: 10px;
+          padding: 1.1rem 1.25rem; margin-top: 1rem; }
+  .card dl { margin: 0; display: grid; grid-template-columns: auto 1fr;
+             gap: .35rem 1.2rem; }
+  .card dt { color: #7d8aa5; }
+  .card dd { margin: 0; word-break: break-all; }
+  .hash { font-family: ui-monospace, Consolas, monospace; font-size: .82em; }
+  .muted { color: #7d8aa5; font-size: .92em; }
+  .badge { display: inline-block; border: 1px solid #2c5c40; color: #7ee0a3;
+           border-radius: 999px; padding: .05rem .6rem; font-size: .82em; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Plop <span class="os">OS</span></h1>
+  <p>Serveur de mise à jour statique. Chaque version est décrite par un
+  manifeste signé RSA-2048 (PKCS#1 v1.5, SHA-256) ; le client Plop OS
+  vérifie la signature avec la clé publique embarquée dans le kernel,
+  puis la taille et le SHA-256 du paquet, <strong>avant</strong> toute
+  écriture disque. La signature est la racine de confiance : même servi
+  en HTTP clair, un manifeste forgé serait rejeté.</p>
+
+  <h2>Version courante</h2>
+  <div class="card" id="current">
+    <!-- Rempli depuis version.json, régénéré à chaque publication par
+         publish-to-site.py. Sans publication, les champs restent des
+         placeholders explicites : aucune fausse empreinte ici. -->
+    <p id="none" class="muted">Aucune version publiée pour l'instant
+    (placeholder — <code>manifest.txt</code> et le paquet sont générés
+    par <code>publish-to-site.py</code>, ils n'existent pas encore).</p>
+    <dl id="fields" hidden>
+      <dt>Version</dt>       <dd><span id="v-version"></span>
+                                 <span class="badge" id="v-channel"></span></dd>
+      <dt>Publiée le</dt>    <dd id="v-date"></dd>
+      <dt>Notes</dt>         <dd id="v-notes"></dd>
+      <dt>Manifeste</dt>     <dd><a href="manifest.txt">manifest.txt</a>
+                                 (signé, key-id <code id="v-keyid"></code>)</dd>
+      <dt>Paquet</dt>        <dd><a id="v-pkg-link" href="#"><code id="v-pkg"></code></a>
+                                 (<span id="v-size"></span> octets)</dd>
+      <dt>SHA-256 paquet</dt><dd class="hash" id="v-sha-pkg"></dd>
+      <dt>SHA-256 manifeste</dt><dd class="hash" id="v-sha-manifest"></dd>
+    </dl>
+  </div>
+  <noscript><p class="muted">Sans JavaScript, lis directement
+  <a href="manifest.txt">manifest.txt</a> et <a href="version.json">version.json</a>.</p></noscript>
+
+  <h2>Pointer Plop OS sur ce serveur</h2>
+  <p>Dans PlopFS, crée le fichier <code>UPDATE.CFG</code> :</p>
+  <pre>endpoint https://&lt;utilisateur&gt;.github.io/&lt;depot&gt;/manifest.txt
+auto 1</pre>
+  <p><code>auto 1</code> = vérification automatique une fois par boot
+  quand le réseau est en ligne, jamais d'installation automatique.
+  Sans <code>UPDATE.CFG</code>, le client utilise l'endpoint de
+  développement <code>http://10.0.2.2:8765/manifest.txt</code> (hôte QEMU).</p>
+  <p class="muted">L'URL du paquet dans le manifeste est relative au
+  manifeste (<code>plop-kernel-&lt;version&gt;.bin</code>) : le site peut
+  changer de nom de dépôt ou de domaine sans re-signer.</p>
+
+  <h2>Vérifier à la main</h2>
+  <pre>python3 publish.py verify --manifest manifest.txt \
+    --public update-public.json --package plop-kernel-&lt;version&gt;.bin</pre>
+  <p class="muted"><code>publish.py</code> et le format du manifeste sont
+  dans le dépôt Plop, <code>tools/update-server/</code>. Les anciens
+  manifestes sont archivés sous <code>releases/</code> (archive de
+  référence seulement : le client refuse tout <code>version-code</code>
+  inférieur ou égal à celui du kernel courant, pas de rejeu).</p>
+</main>
+<script>
+fetch("version.json", { cache: "no-cache" })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (v) {
+    if (!v || !v.published) return;
+    document.getElementById("none").hidden = true;
+    document.getElementById("fields").hidden = false;
+    document.getElementById("v-version").textContent = v.version;
+    document.getElementById("v-channel").textContent = v.channel || "stable";
+    document.getElementById("v-date").textContent = v.published_utc || "—";
+    document.getElementById("v-notes").textContent = v.notes || "—";
+    document.getElementById("v-keyid").textContent = v["key-id"] || "—";
+    document.getElementById("v-pkg").textContent = v.package;
+    document.getElementById("v-pkg-link").href = v.package;
+    document.getElementById("v-size").textContent = v.size;
+    document.getElementById("v-sha-pkg").textContent = v.sha256_package;
+    document.getElementById("v-sha-manifest").textContent = v.sha256_manifest;
+  })
+  .catch(function () { /* placeholder reste affiché */ });
+</script>
+</body>
+</html>
