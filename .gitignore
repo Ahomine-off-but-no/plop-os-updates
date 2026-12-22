@@ -1,0 +1,25 @@
+# --- Clés privées : JAMAIS dans ce dépôt -----------------------------
+# La clé privée de publication vit hors du dépôt (ex. ~/plop-update-private.json,
+# permissions 0600). publish-to-site.py refuse aussi de tourner si la clé
+# passée en argument est dans le dépôt, mais ce filet-ci reste en place.
+*private*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+.env
+.env.*
+
+# --- Temporaires ------------------------------------------------------
+*.tmp
+*.part
+*~
+.DS_Store
+__pycache__/
+www/
+
+# Volontairement NON ignorés (ils doivent être commités pour que
+# GitHub Pages les serve) : manifest.txt, plop-kernel-*.bin,
+# version.json, releases/manifest-*.txt, update-public.json
+# (la clé PUBLIQUE peut être commitée, elle n'a rien de secret).
