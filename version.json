@@ -1,14 +1,14 @@
 {
  "published": true,
- "version": "0.14.0",
- "version-code": 1400,
+ "version": "0.18.0",
+ "version-code": 1800,
  "channel": "stable",
- "package": "plop-kernel-0.14.0.bin",
- "url": "plop-kernel-0.14.0.bin",
- "size": 986813,
- "sha256_package": "60a9dca85afb2d4aecbfae520c4bc6bc9235fd28e59bceeef58cb58fd91cddfc",
- "sha256_manifest": "47ae329e705a8ed534784a2fd203439637a2a2388320a850dc552ba4ceaf3991",
+ "package": "plop-kernel-0.18.0.bin",
+ "url": "plop-kernel-0.18.0.bin",
+ "size": 2054551,
+ "sha256_package": "1dff9cd03e31daf93f196e1e4aa531d662206a2e9893de3706d9934e53e87029",
+ "sha256_manifest": "ca9703caff0e137f3c9fcb635030796655573bb1a7b7e7c09f7a48d506c1478f",
  "key-id": "c20c92cea685116f",
- "notes": "TLS 1.3, correctifs boot BIOS/EFI VMware, cle production",
- "published_utc": "2026-12-22 21:44 UTC"
+ "notes": "Fusion ploposcraft: ECDSA P-256, exFAT, stream, modules, maths Float, JVM/launcher, priorites, contexte GL",
+ "published_utc": "2026-12-26 16:03 UTC"
 }
