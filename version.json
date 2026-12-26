@@ -1,14 +1,14 @@
 {
  "published": true,
- "version": "0.18.1",
- "version-code": 1801,
+ "version": "0.18.2",
+ "version-code": 1802,
  "channel": "stable",
- "package": "plop-kernel-0.18.1.bin",
- "url": "plop-kernel-0.18.1.bin",
- "size": 2054551,
- "sha256_package": "1dff9cd03e31daf93f196e1e4aa531d662206a2e9893de3706d9934e53e87029",
- "sha256_manifest": "afc7421fbda6ee90f141ac2e96e5e6bc03f3b915abcf2b0fb2c2cd48eb36401a",
+ "package": "plop-kernel-0.18.2.bin",
+ "url": "plop-kernel-0.18.2.bin",
+ "size": 1213103,
+ "sha256_package": "39484ef9b622a32b0473c7a77d08b73d9776a3381fd794ad217fcd915c7b3ba9",
+ "sha256_manifest": "cc7a9cc96ca04fcc2584bc368231922e8a46eb4f753376a73ea4eec9efc5f1ed",
  "key-id": "c20c92cea685116f",
- "notes": "Litteraux hexadecimaux 0x dans le langage, kernel inchange",
- "published_utc": "2026-12-26 16:27 UTC"
+ "notes": "0.18.2 ploposcraft: noyau allege (GL en module, apps en .PAPP), navigateur, GC compactant, hex 0x",
+ "published_utc": "2026-12-26 16:29 UTC"
 }
