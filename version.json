@@ -1,14 +1,14 @@
 {
  "published": true,
- "version": "0.18.5",
- "version-code": 1805,
+ "version": "0.18.6",
+ "version-code": 1806,
  "channel": "stable",
- "package": "plop-kernel-0.18.5.bin",
- "url": "plop-kernel-0.18.5.bin",
- "size": 1216423,
- "sha256_package": "4961f42d9cf09737e383a68fbccead080156a3105259a6c789a1e6bc83ee4dfe",
- "sha256_manifest": "89edb3280a4d6485e59403bdd42e902bc7bed0ab9fe1b5e12eddf9c150eb63ea",
+ "package": "plop-kernel-0.18.6.bin",
+ "url": "plop-kernel-0.18.6.bin",
+ "size": 1276379,
+ "sha256_package": "3fb0bfc2d1645f2bb3a5f5493a317746b2b88bab536806e3ba361dbedf2862ad",
+ "sha256_manifest": "8aa0eb6bdfaf7c010780b5d6ed46fc6e0eca3ad85d4920965b49235adc29dd7e",
  "key-id": "c20c92cea685116f",
- "notes": "Kernel auto-declare 0.18.5 (code 1805) : fin de la boucle de proposition OTA. Inclut l'ABI bloc 140-144.",
- "published_utc": "2026-12-27 12:58 UTC"
+ "notes": "Sessions multi-utilisateurs, OOBE apres installation, ecran de verrouillage, Parametres, barre des taches unifiee. Version kernel 0.18.6 alignee.",
+ "published_utc": "2026-12-27 15:56 UTC"
 }
