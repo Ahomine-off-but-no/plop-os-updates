@@ -1,14 +1,14 @@
 {
  "published": true,
- "version": "0.18.3",
- "version-code": 1803,
+ "version": "0.18.4",
+ "version-code": 1804,
  "channel": "stable",
- "package": "plop-kernel-0.18.3.bin",
- "url": "plop-kernel-0.18.3.bin",
- "size": 2054551,
- "sha256_package": "63ca7f819198be461617347dbfe0561152e1b1951111ab4bc488b90cf7353af3",
- "sha256_manifest": "7dfe8d3c7ca848d483accb03ae330b5cd919ad17cc24b9213bb1e98748b1cce8",
+ "package": "plop-kernel-0.18.4.bin",
+ "url": "plop-kernel-0.18.4.bin",
+ "size": 1216423,
+ "sha256_package": "56d487b1319c98fe6a1bfc46d38586359a7c15390cf9daf59a7190bea5525608",
+ "sha256_manifest": "1808343db75684c0e0303be14ddb298e26dbd49f266ca8f022f826f62d579a44",
  "key-id": "c20c92cea685116f",
- "notes": "Correction version OTA anti-boucle, kernel 0.18.3 code 1803 coherent",
- "published_utc": "2026-12-27 11:41 UTC"
+ "notes": "Acces bloc brut pour les apps (syscalls 140-144) : l'app Partitions revient en .PAPP. Masque fonctionnalites etendu (65535).",
+ "published_utc": "2026-12-27 12:55 UTC"
 }
