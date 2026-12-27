@@ -1,14 +1,14 @@
 {
  "published": true,
- "version": "0.18.4",
- "version-code": 1804,
+ "version": "0.18.5",
+ "version-code": 1805,
  "channel": "stable",
- "package": "plop-kernel-0.18.4.bin",
- "url": "plop-kernel-0.18.4.bin",
+ "package": "plop-kernel-0.18.5.bin",
+ "url": "plop-kernel-0.18.5.bin",
  "size": 1216423,
- "sha256_package": "56d487b1319c98fe6a1bfc46d38586359a7c15390cf9daf59a7190bea5525608",
- "sha256_manifest": "1808343db75684c0e0303be14ddb298e26dbd49f266ca8f022f826f62d579a44",
+ "sha256_package": "4961f42d9cf09737e383a68fbccead080156a3105259a6c789a1e6bc83ee4dfe",
+ "sha256_manifest": "89edb3280a4d6485e59403bdd42e902bc7bed0ab9fe1b5e12eddf9c150eb63ea",
  "key-id": "c20c92cea685116f",
- "notes": "Acces bloc brut pour les apps (syscalls 140-144) : l'app Partitions revient en .PAPP. Masque fonctionnalites etendu (65535).",
- "published_utc": "2026-12-27 12:55 UTC"
+ "notes": "Kernel auto-declare 0.18.5 (code 1805) : fin de la boucle de proposition OTA. Inclut l'ABI bloc 140-144.",
+ "published_utc": "2026-12-27 12:58 UTC"
 }
