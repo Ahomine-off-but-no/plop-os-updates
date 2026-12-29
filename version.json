@@ -1,14 +1,14 @@
 {
  "published": true,
- "version": "0.18.6",
- "version-code": 1806,
+ "version": "0.19.0",
+ "version-code": 1900,
  "channel": "stable",
- "package": "plop-kernel-0.18.6.bin",
- "url": "plop-kernel-0.18.6.bin",
- "size": 1276379,
- "sha256_package": "3fb0bfc2d1645f2bb3a5f5493a317746b2b88bab536806e3ba361dbedf2862ad",
- "sha256_manifest": "8aa0eb6bdfaf7c010780b5d6ed46fc6e0eca3ad85d4920965b49235adc29dd7e",
+ "package": "plop-kernel-0.19.0.bin",
+ "url": "plop-kernel-0.19.0.bin",
+ "size": 2140798,
+ "sha256_package": "6cad4f1b90628a821a168472eee29375e931056c7d53e45df9a930929b657376",
+ "sha256_manifest": "f4ca56fd09cda000382f194b407ba81e3a54a445066434d9e1dfbdad02b26800",
  "key-id": "c20c92cea685116f",
- "notes": "Sessions multi-utilisateurs, OOBE apres installation, ecran de verrouillage, Parametres, barre des taches unifiee. Version kernel 0.18.6 alignee.",
- "published_utc": "2026-12-27 15:56 UTC"
+ "notes": "Layout v2 plafond kernel 64 Mio, ABI bloc 150-154, papprun SDK, JVM threads float, GL partage. Migration ISO MIGRER depuis 0.18.x.",
+ "published_utc": "2026-12-29 14:39 UTC"
 }
